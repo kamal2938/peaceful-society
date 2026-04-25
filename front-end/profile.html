@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - Peaceful Society</title>
+  <meta name="description" content="Manage your Peaceful Society account.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <span class="logo-icon"><i class="fas fa-mosque"></i></span>
+        <span data-en="Peaceful Society" data-bn="শান্তিপূর্ণ সমাজ">Peaceful Society</span>
+      </a>
+      <div class="navbar-links">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="program.html" data-en="Program" data-bn="প্রোগ্রাম">Program</a>
+        <a href="notice.html" data-en="Notice" data-bn="নোটিশ">Notice</a>
+        <a href="gallery.html" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+        <a href="about.html" data-en="About" data-bn="সম্পর্কে">About</a>
+        <a href="contact.html" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+      </div>
+      <div class="navbar-actions">
+        <!-- Logged in state icons -->
+        <a href="profile.html" class="auth-icon" title="My Profile" style="color: var(--primary);"><i class="fas fa-user-circle"></i></a>
+        <a href="index.html" class="auth-icon" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+        <button class="lang-toggle" id="lang-toggle" title="Toggle Language">BN</button>
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+    <a href="program.html" data-en="Program" data-bn="প্রোগ্রাম">Program</a>
+    <a href="notice.html" data-en="Notice" data-bn="নোটিশ">Notice</a>
+    <a href="gallery.html" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+    <a href="about.html" data-en="About" data-bn="সম্পর্কে">About</a>
+    <a href="contact.html" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header islamic-pattern">
+    <h1 data-en="My Profile" data-bn="আমার প্রোফাইল">My Profile</h1>
+    <p data-en="Manage your personal information and preferences" data-bn="আপনার ব্যক্তিগত তথ্য এবং পছন্দসমূহ পরিচালনা করুন">Manage your personal information and preferences</p>
+  </div>
+
+  <!-- Profile Section -->
+  <section class="section">
+    <div class="container">
+      <div class="profile-layout">
+        
+        <!-- Sidebar -->
+        <aside class="profile-sidebar fade-in">
+          <div class="profile-user-card card">
+            <div class="profile-avatar">
+              <i class="fas fa-user"></i>
+              <button class="edit-avatar-btn" title="Change Avatar"><i class="fas fa-camera"></i></button>
+            </div>
+            <h3 class="profile-name">John Doe</h3>
+            <p class="profile-role">Community Member</p>
+          </div>
+
+          <div class="profile-nav card mt-4" id="profile-tabs">
+            <a href="#overview" class="profile-nav-link active" onclick="switchTab(event, 'tab-overview')"><i class="fas fa-chart-pie"></i> <span data-en="Overview" data-bn="ওভারভিউ">Overview</span></a>
+            <a href="#personal" class="profile-nav-link" onclick="switchTab(event, 'tab-personal')"><i class="fas fa-user-edit"></i> <span data-en="Personal Info" data-bn="ব্যক্তিগত তথ্য">Personal Info</span></a>
+            <a href="#security" class="profile-nav-link" onclick="switchTab(event, 'tab-security')"><i class="fas fa-lock"></i> <span data-en="Security" data-bn="নিরাপত্তা">Security</span></a>
+            <a href="#donations" class="profile-nav-link" onclick="switchTab(event, 'tab-donations')"><i class="fas fa-hand-holding-heart"></i> <span data-en="My Donations" data-bn="আমার দান">My Donations</span></a>
+            <a href="#notifications" class="profile-nav-link" onclick="switchTab(event, 'tab-notifications')"><i class="fas fa-bell"></i> <span data-en="Notifications" data-bn="বিজ্ঞপ্তি">Notifications</span></a>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="profile-content fade-in delay-1">
+          <!-- TAB: OVERVIEW -->
+          <div id="tab-overview" class="profile-tab-content">
+            <div class="profile-content-header mb-6">
+              <h2 class="title-lg" data-en="Dashboard Overview" data-bn="ড্যাশবোর্ড ওভারভিউ">Dashboard Overview</h2>
+              <p class="text-muted" data-en="Welcome back! Here is a summary of your activity." data-bn="স্বাগতম! এখানে আপনার কার্যকলাপের একটি সারসংক্ষেপ রয়েছে।">Welcome back! Here is a summary of your activity.</p>
+            </div>
+
+            <!-- Overview Stats -->
+            <div class="grid-3 gap-4 mb-8">
+              <div class="card p-4 text-center border-left-primary">
+                <div class="icon-lg bg-accent-light mb-2" style="margin: 0 auto; border-radius: 50%; width: 50px; height: 50px; font-size: 1.2rem;"><i class="fas fa-hand-holding-heart"></i></div>
+                <h4 class="title-md" style="margin-bottom: 0;">$450</h4>
+                <p class="text-sm-muted" data-en="Total Donations" data-bn="মোট দান">Total Donations</p>
+              </div>
+              <div class="card p-4 text-center border-left-primary">
+                <div class="icon-lg bg-accent-light mb-2" style="margin: 0 auto; border-radius: 50%; width: 50px; height: 50px; font-size: 1.2rem;"><i class="fas fa-users"></i></div>
+                <h4 class="title-md" style="margin-bottom: 0;">5</h4>
+                <p class="text-sm-muted" data-en="Programs Joined" data-bn="প্রোগ্রামে অংশগ্রহণ">Programs Joined</p>
+              </div>
+              <div class="card p-4 text-center border-left-primary">
+                <div class="icon-lg bg-accent-light mb-2" style="margin: 0 auto; border-radius: 50%; width: 50px; height: 50px; font-size: 1.2rem;"><i class="fas fa-clock"></i></div>
+                <h4 class="title-md" style="margin-bottom: 0;">24 hrs</h4>
+                <p class="text-sm-muted" data-en="Volunteer Time" data-bn="স্বেচ্ছাসেবক সময়">Volunteer Time</p>
+              </div>
+            </div>
+
+            <div class="grid-2 gap-6 mb-8">
+              <!-- Achievements -->
+              <div class="card p-5">
+                <h3 class="title-sm mb-4" style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px;" data-en="My Achievements" data-bn="আমার অর্জনসমূহ">My Achievements</h3>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                  <div style="text-align: center; width: 80px;">
+                    <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #ffd700, #daa520); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 8px; box-shadow: var(--shadow-md);">
+                      <i class="fas fa-star"></i>
+                    </div>
+                    <span style="font-size: 0.75rem; font-weight: 600; color: var(--text);">Top Donor</span>
+                  </div>
+                  <div style="text-align: center; width: 80px;">
+                    <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-light), var(--primary)); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 8px; box-shadow: var(--shadow-md);">
+                      <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <span style="font-size: 0.75rem; font-weight: 600; color: var(--text);">Volunteer</span>
+                  </div>
+                  <div style="text-align: center; width: 80px; opacity: 0.4; filter: grayscale(100%);">
+                    <div style="width: 60px; height: 60px; border-radius: 50%; background: #ccc; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 8px;">
+                      <i class="fas fa-crown"></i>
+                    </div>
+                    <span style="font-size: 0.75rem; font-weight: 600; color: var(--text);">Locked</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Participated Programs -->
+              <div class="card p-5">
+                <h3 class="title-sm mb-4" style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px;" data-en="Participated Programs" data-bn="অংশগ্রহণ করা প্রোগ্রাম">Participated Programs</h3>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                  <li style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border-color);">
+                    <div>
+                      <h5 style="font-size: 0.95rem; margin: 0; color: var(--text);">Ramadan Food Drive</h5>
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">March 15, 2024</span>
+                    </div>
+                    <span style="padding: 4px 10px; background: rgba(42, 157, 92, 0.1); color: var(--success); font-size: 0.75rem; border-radius: 20px; font-weight: 600;">Completed</span>
+                  </li>
+                  <li style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border-color);">
+                    <div>
+                      <h5 style="font-size: 0.95rem; margin: 0; color: var(--text);">Quran Study Circle</h5>
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">Ongoing (Weekly)</span>
+                    </div>
+                    <span style="padding: 4px 10px; background: rgba(59, 130, 246, 0.1); color: var(--info); font-size: 0.75rem; border-radius: 20px; font-weight: 600;">Active</span>
+                  </li>
+                  <li style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                      <h5 style="font-size: 0.95rem; margin: 0; color: var(--text);">Orphanage Visit</h5>
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">May 10, 2024</span>
+                    </div>
+                    <span style="padding: 4px 10px; background: rgba(229, 169, 58, 0.1); color: var(--warning); font-size: 0.75rem; border-radius: 20px; font-weight: 600;">Upcoming</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: PERSONAL INFO -->
+          <div id="tab-personal" class="profile-tab-content" style="display: none;">
+            <div class="card p-5" style="max-width: 800px;">
+              <div class="profile-content-header mb-4">
+                <h2 class="title-md" data-en="Personal Information" data-bn="ব্যক্তিগত তথ্য">Personal Information</h2>
+                <p class="text-sm-muted" data-en="Update your personal details below." data-bn="নিচে আপনার ব্যক্তিগত বিবরণ আপডেট করুন।">Update your personal details below.</p>
+              </div>
+
+              <form id="profile-form">
+                <div class="grid-2 gap-3">
+                  <div class="form-group">
+                    <label for="first_name" data-en="First Name" data-bn="নামের প্রথমাংশ">First Name</label>
+                    <input type="text" id="first_name" name="first_name" value="John" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="last_name" data-en="Last Name" data-bn="নামের শেষাংশ">Last Name</label>
+                    <input type="text" id="last_name" name="last_name" value="Doe" required>
+                  </div>
+                </div>
+
+                <div class="grid-2 gap-3 mt-3">
+                  <div class="form-group">
+                    <label for="email" data-en="Email Address" data-bn="ইমেইল ঠিকানা">Email Address</label>
+                    <input type="email" id="email" name="email" value="john.doe@example.com" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="phone" data-en="Phone Number" data-bn="ফোন নম্বর">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+880 1XXX-XXXXXX">
+                  </div>
+                </div>
+
+                <div class="form-group mt-3">
+                  <label for="address" data-en="Address" data-bn="ঠিকানা">Address</label>
+                  <input type="text" id="address" name="address" placeholder="Enter your full address">
+                </div>
+
+                <div class="form-group mt-3">
+                  <label for="bio" data-en="Short Bio" data-bn="সংক্ষিপ্ত জীবনী">Short Bio</label>
+                  <textarea id="bio" name="bio" rows="2" placeholder="Tell us a little about yourself..."></textarea>
+                </div>
+
+                <div class="form-actions mt-4" style="display: flex; justify-content: flex-end; gap: 10px;">
+                  <button type="button" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.9rem;" data-en="Cancel" data-bn="বাতিল করুন">Cancel</button>
+                  <button type="submit" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">
+                    <i class="fas fa-save"></i> <span data-en="Save Changes" data-bn="পরিবর্তন সেভ করুন">Save Changes</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Placeholder Tabs -->
+          <div id="tab-security" class="profile-tab-content" style="display: none;">
+            <div class="card p-5 text-center"><div class="icon-lg mb-3" style="margin:0 auto; color: var(--primary);"><i class="fas fa-lock"></i></div><h2 class="title-md">Security Settings</h2><p class="text-muted mt-2">Change your password and manage two-factor authentication.</p></div>
+          </div>
+          <div id="tab-donations" class="profile-tab-content" style="display: none;">
+            <div class="card p-5 text-center"><div class="icon-lg mb-3" style="margin:0 auto; color: var(--primary);"><i class="fas fa-hand-holding-heart"></i></div><h2 class="title-md">My Donations</h2><p class="text-muted mt-2">View your donation history and download tax receipts.</p></div>
+          </div>
+          <div id="tab-notifications" class="profile-tab-content" style="display: none;">
+            <div class="card p-5 text-center"><div class="icon-lg mb-3" style="margin:0 auto; color: var(--primary);"><i class="fas fa-bell"></i></div><h2 class="title-md">Notifications</h2><p class="text-muted mt-2">Manage your email and push notification preferences.</p></div>
+          </div>
+
+          <!-- Tab Switching Script -->
+          <script>
+            function switchTab(event, tabId) {
+              event.preventDefault();
+              
+              // Remove active from all links
+              const links = document.querySelectorAll('#profile-tabs .profile-nav-link');
+              links.forEach(link => link.classList.remove('active'));
+              
+              // Add active to clicked link
+              event.currentTarget.classList.add('active');
+              
+              // Hide all tab contents
+              const contents = document.querySelectorAll('.profile-tab-content');
+              contents.forEach(content => {
+                content.style.display = 'none';
+              });
+              
+              // Show target
+              const target = document.getElementById(tabId);
+              if (target) {
+                target.style.display = 'block';
+                // Trigger reflow and add a simple custom animation class
+                void target.offsetWidth;
+                target.style.animation = 'tabFadeIn 0.3s ease-out forwards';
+              }
+            }
+          </script>
+          <style>
+            @keyframes tabFadeIn {
+              from { opacity: 0; transform: translateY(10px); }
+              to { opacity: 1; transform: translateY(0); }
+            }
+          </style>
+        </main>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3><i class="fas fa-mosque icon-accent"></i>Peaceful Society</h3>
+        <p data-en="Building a peaceful society through faith, unity, and service to humanity." data-bn="বিশ্বাস, ঐক্য এবং মানবতার সেবার মাধ্যমে একটি শান্তিপূর্ণ সমাজ গড়ে তোলা।">Building a peaceful society through faith, unity, and service to humanity.</p>
+        <div class="footer-quote"><span data-en='"Indeed, with hardship comes ease." — Quran 94:6' data-bn='"নিশ্চয়ই কষ্টের সাথে স্বস্তি আছে।" — কুরআন ৯৪:৬'>"Indeed, with hardship comes ease." — Quran 94:6</span></div>
+      </div>
+      <div>
+        <h4 data-en="Quick Links" data-bn="দ্রুত লিংক">Quick Links</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="program.html">Programs</a><a href="notice.html">Notices</a><a href="gallery.html">Gallery</a><a href="about.html">About Us</a><a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-en="Programs" data-bn="প্রোগ্রাম">Programs</h4>
+        <div class="footer-links">
+          <a href="program.html">Islamic Education</a><a href="program.html">Charity & Welfare</a><a href="program.html">Dawah</a><a href="program.html">Community Service</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-en="Contact Info" data-bn="যোগাযোগ তথ্য">Contact Info</h4>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Dhaka, Bangladesh</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+880 1234-567890</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@peacefulsociety.org</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>2024 Peaceful Society. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+  <script type="module">
+    import { apiClient } from './assets/js/api-client.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Check auth status
+      try {
+        const res = await apiClient.checkStatus();
+        if (res.status === 'success') {
+          const user = res.data;
+          
+          // Update UI with user data
+          const profileNames = document.querySelectorAll('.profile-name');
+          profileNames.forEach(el => el.textContent = user.name);
+          
+          const profileRoles = document.querySelectorAll('.profile-role');
+          profileRoles.forEach(el => el.textContent = user.role === 'admin' ? 'Administrator' : 'Community Member');
+          
+          const emailInput = document.getElementById('email');
+          if (emailInput) emailInput.value = user.email;
+          
+          const nameParts = user.name.split(' ');
+          const firstNameInput = document.getElementById('first_name');
+          const lastNameInput = document.getElementById('last_name');
+          if (firstNameInput) firstNameInput.value = nameParts[0] || '';
+          if (lastNameInput) lastNameInput.value = nameParts.slice(1).join(' ') || '';
+
+        } else {
+          // Not logged in, redirect to login
+          window.location.href = 'login.html';
+        }
+      } catch (err) {
+        console.error('Auth check failed:', err);
+        window.location.href = 'login.html';
+      }
+
+      // Handle Logout
+      const logoutBtn = document.querySelector('a[title="Logout"]');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          const res = await apiClient.logout();
+          if (res.status === 'success') {
+            window.location.href = 'index.html';
+          }
+        });
+      }
+
+      // Handle Profile Form Submission
+      const profileForm = document.getElementById('profile-form');
+      if (profileForm) {
+        profileForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const firstName = document.getElementById('first_name').value;
+          const lastName = document.getElementById('last_name').value;
+          const name = `${firstName} ${lastName}`.trim();
+          const email = document.getElementById('email').value;
+
+          const btn = profileForm.querySelector('button[type="submit"]');
+          const originalText = btn.innerHTML;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+          btn.disabled = true;
+
+          try {
+            const res = await apiClient.updateProfile({ name, email });
+            if (res.status === 'success') {
+              alert('Profile updated successfully!');
+              // Update names on the page
+              const profileNames = document.querySelectorAll('.profile-name');
+              profileNames.forEach(el => el.textContent = name);
+            } else {
+              alert(res.message || 'Update failed');
+            }
+          } catch (err) {
+            console.error('Update profile error:', err);
+            alert('An error occurred. Check the console.');
+          } finally {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

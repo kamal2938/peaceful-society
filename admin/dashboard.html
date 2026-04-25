@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Peaceful Society Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script>
+    (function() {
+      const theme = localStorage.getItem('ps-admin-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'dark') document.documentElement.style.backgroundColor = '#0d1117';
+      
+      const sidebarState = localStorage.getItem('ps-sidebar');
+      if (sidebarState === 'collapsed') {
+        document.documentElement.classList.add('side-collapsed');
+      }
+
+      const customLogo = localStorage.getItem('ps-admin-logo');
+      if (customLogo) {
+        window.addEventListener('DOMContentLoaded', () => {
+          const logoBoxes = document.querySelectorAll('.sidebar-logo');
+          logoBoxes.forEach(box => {
+            box.innerHTML = `<img src="${customLogo}" alt="Logo">`;
+            box.style.background = 'none';
+          });
+        });
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><i class="fas fa-mosque"></i></div>
+      <span class="sidebar-brand">Peaceful Society</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link active">
+        <i class="fas fa-th-large"></i><span>Dashboard</span>
+      </a>
+      <a href="users.html" class="sidebar-link"><i class="fas fa-users"></i><span>Users</span><span class="sidebar-badge" id="side-users-count">24</span></a>
+      <a href="programs.html" class="sidebar-link"><i class="fas fa-graduation-cap"></i><span>Programs</span><span class="sidebar-badge" id="side-programs-count">6</span></a>
+      <a href="notices.html" class="sidebar-link"><i class="fas fa-bell"></i><span>Notices</span><span class="sidebar-badge" id="side-notices-count">3</span></a>
+      <div class="sidebar-section-label">Content</div>
+      <a href="gallery.html" class="sidebar-link"><i class="fas fa-images"></i><span>Gallery</span><span class="sidebar-badge" id="side-gallery-count">0</span></a>
+      <a href="team.html" class="sidebar-link"><i class="fas fa-user-friends"></i><span>Team</span><span class="sidebar-badge" id="side-team-count">0</span></a>
+      <a href="messages.html" class="sidebar-link"><i class="fas fa-envelope"></i><span>Messages</span><span class="sidebar-badge" id="side-messages-count">0</span></a>
+
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html" class="sidebar-link">
+        <i class="fas fa-cog"></i><span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-toggle" id="sidebar-collapse">
+        <i class="fas fa-chevron-left"></i><span>Collapse</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        <div class="topbar-breadcrumb">
+          <strong>Dashboard</strong>
+        </div>
+      </div>
+      <div class="topbar-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search...">
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn theme-toggle-btn" title="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="topbar-icon-btn" id="notif-dropdown-btn" title="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="badge-dot"></span>
+        </button>
+        <div class="topbar-divider"></div>
+        <div class="topbar-profile" id="profile-dropdown-btn">
+          <div class="topbar-avatar">A</div>
+          <div class="topbar-profile-info">
+            <div class="topbar-profile-name">Admin</div>
+            <div class="topbar-profile-role">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="page-content">
+
+      <!-- Page Header -->
+      <div class="page-header fade-in">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Welcome back, Admin. Here's an overview of your organization.</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card fade-in stat-primary">
+          <div class="stat-card-info">
+            <h4>Total Users</h4>
+            <div class="stat-card-value"><span data-count="1248">0</span></div>
+            <div class="stat-card-change up"><i class="fas fa-arrow-up"></i> 12.5% this month</div>
+          </div>
+          <div class="stat-card-icon bg-primary-50 text-primary">
+            <i class="fas fa-users"></i>
+          </div>
+        </div>
+
+        <div class="stat-card fade-in delay-1 stat-accent">
+          <div class="stat-card-info">
+            <h4>Total Programs</h4>
+            <div class="stat-card-value"><span data-count="16">0</span></div>
+            <div class="stat-card-change up"><i class="fas fa-arrow-up"></i> 2 new this month</div>
+          </div>
+          <div class="stat-card-icon bg-accent-50 text-accent">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+        </div>
+
+        <div class="stat-card fade-in delay-2 stat-info">
+          <div class="stat-card-info">
+            <h4>Total Notices</h4>
+            <div class="stat-card-value"><span data-count="47">0</span></div>
+            <div class="stat-card-change up"><i class="fas fa-arrow-up"></i> 8.3% this month</div>
+          </div>
+          <div class="stat-card-icon bg-info-50 text-info">
+            <i class="fas fa-bell"></i>
+          </div>
+        </div>
+
+        <div class="stat-card fade-in delay-3 stat-success">
+          <div class="stat-card-info">
+            <h4>Messages</h4>
+            <div class="stat-card-value"><span data-count="89">0</span></div>
+            <div class="stat-card-change down"><i class="fas fa-arrow-down"></i> 3.1% this month</div>
+          </div>
+          <div class="stat-card-icon bg-success-50 text-success">
+            <i class="fas fa-envelope"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics + Activity -->
+      <div class="three-col-2-1">
+
+        <!-- Analytics Section -->
+        <div>
+          <!-- Weekly Activity Bar Chart -->
+          <div class="card fade-in mb-5">
+            <div class="card-header">
+              <h3><i class="fas fa-chart-bar text-primary mr-2"></i>Weekly Activity</h3>
+              <span class="badge badge-primary">This Week</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <div class="bar-chart">
+                  <div class="bar-group">
+                    <div class="bar-value">12</div>
+                    <div class="bar bg-primary" data-height="40"></div>
+                    <div class="bar-label">Sat</div>
+                  </div>
+                  <div class="bar-group">
+                    <div class="bar-value">18</div>
+                    <div class="bar bg-primary" data-height="60"></div>
+                    <div class="bar-label">Sun</div>
+                  </div>
+                  <div class="bar-group">
+                    <div class="bar-value">22</div>
+                    <div class="bar bg-primary" data-height="73"></div>
+                    <div class="bar-label">Mon</div>
+                  </div>
+                  <div class="bar-group">
+                    <div class="bar-value">15</div>
+                    <div class="bar bg-accent" data-height="50"></div>
+                    <div class="bar-label">Tue</div>
+                  </div>
+                  <div class="bar-group">
+                    <div class="bar-value">28</div>
+                    <div class="bar bg-primary" data-height="93"></div>
+                    <div class="bar-label">Wed</div>
+                  </div>
+                  <div class="bar-group">
+                    <div class="bar-value">20</div>
+                    <div class="bar bg-accent" data-height="67"></div>
+                    <div class="bar-label">Thu</div>
+                  </div>
+                  <div class="bar-group">
+                    <div class="bar-value">10</div>
+                    <div class="bar bg-primary-200" data-height="33"></div>
+                    <div class="bar-label">Fri</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Growth Line Chart -->
+          <div class="card fade-in">
+            <div class="card-header">
+              <h3><i class="fas fa-chart-line text-accent mr-2"></i>User Growth</h3>
+              <span class="badge badge-accent">Last 6 Months</span>
+            </div>
+            <div class="card-body">
+              <svg class="line-chart-svg" viewBox="0 0 600 200" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.2"/>
+                    <stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Grid lines -->
+                <line x1="0" y1="50" x2="600" y2="50" stroke="var(--border)" stroke-width="1" stroke-dasharray="4"/>
+                <line x1="0" y1="100" x2="600" y2="100" stroke="var(--border)" stroke-width="1" stroke-dasharray="4"/>
+                <line x1="0" y1="150" x2="600" y2="150" stroke="var(--border)" stroke-width="1" stroke-dasharray="4"/>
+                <!-- Area fill -->
+                <path d="M0,160 L100,140 L200,120 L300,90 L400,70 L500,45 L600,30 L600,200 L0,200 Z" class="area-fill"/>
+                <!-- Line -->
+                <polyline points="0,160 100,140 200,120 300,90 400,70 500,45 600,30"/>
+                <!-- Dots -->
+                <circle cx="0" cy="160" r="4"/>
+                <circle cx="100" cy="140" r="4"/>
+                <circle cx="200" cy="120" r="4"/>
+                <circle cx="300" cy="90" r="4"/>
+                <circle cx="400" cy="70" r="4"/>
+                <circle cx="500" cy="45" r="4"/>
+                <circle cx="600" cy="30" r="4"/>
+                <!-- Labels -->
+                <text x="0" y="195">Nov</text>
+                <text x="100" y="195">Dec</text>
+                <text x="200" y="195">Jan</text>
+                <text x="300" y="195">Feb</text>
+                <text x="400" y="195">Mar</text>
+                <text x="500" y="195">Apr</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Activity + Quick Actions -->
+        <div>
+          <!-- Recent Activity -->
+          <div class="card fade-in mb-5">
+            <div class="card-header">
+              <h3><i class="fas fa-clock text-accent mr-2"></i>Recent Activity</h3>
+            </div>
+            <div class="card-body py-3 px-5">
+              <div class="activity-list">
+                <div class="activity-item">
+                  <div class="activity-icon bg-primary-50 text-primary"><i class="fas fa-user-plus"></i></div>
+                  <div class="activity-content">
+                    <div class="activity-title">New user: Fatima Rahman</div>
+                    <div class="activity-meta">2 minutes ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon bg-accent-50 text-accent"><i class="fas fa-bell"></i></div>
+                  <div class="activity-content">
+                    <div class="activity-title">Notice: Ramadan Iftar Program</div>
+                    <div class="activity-meta">15 minutes ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon bg-success-50 text-success"><i class="fas fa-envelope"></i></div>
+                  <div class="activity-content">
+                    <div class="activity-title">Message from Yusuf Ali</div>
+                    <div class="activity-meta">1 hour ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon bg-info-50 text-info"><i class="fas fa-images"></i></div>
+                  <div class="activity-content">
+                    <div class="activity-title">3 gallery images uploaded</div>
+                    <div class="activity-meta">3 hours ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon bg-primary-50 text-primary"><i class="fas fa-graduation-cap"></i></div>
+                  <div class="activity-content">
+                    <div class="activity-title">Program updated: Quran Study</div>
+                    <div class="activity-meta">Yesterday</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="card fade-in">
+            <div class="card-header">
+              <h3><i class="fas fa-bolt text-accent mr-2"></i>Quick Actions</h3>
+            </div>
+            <div class="card-body">
+              <div class="quick-actions-grid">
+                <button id="qa-add-program" class="quick-action-btn">
+                  <i class="fas fa-plus-circle"></i> Add Program
+                </button>
+                <button id="qa-create-notice" class="quick-action-btn">
+                  <i class="fas fa-bullhorn"></i> Create Notice
+                </button>
+                <button id="qa-upload-image" class="quick-action-btn">
+                  <i class="fas fa-cloud-upload-alt"></i> Upload Image
+                </button>
+                <button id="qa-manage-users" class="quick-action-btn">
+                  <i class="fas fa-user-cog"></i> Manage Users
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Peaceful Society Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script>
+    (function() {
+      const theme = localStorage.getItem('ps-admin-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'dark') document.documentElement.style.backgroundColor = '#0d1117';
+      
+      const sidebarState = localStorage.getItem('ps-sidebar');
+      if (sidebarState === 'collapsed') {
+        document.documentElement.classList.add('side-collapsed');
+      }
+
+      const customLogo = localStorage.getItem('ps-admin-logo');
+      if (customLogo) {
+        window.addEventListener('DOMContentLoaded', () => {
+          const logoBoxes = document.querySelectorAll('.sidebar-logo');
+          logoBoxes.forEach(box => {
+            box.innerHTML = `<img src="${customLogo}" alt="Logo">`;
+            box.style.background = 'none';
+          });
+        });
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><i class="fas fa-mosque"></i></div>
+      <span class="sidebar-brand">Peaceful Society</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+      <a href="users.html" class="sidebar-link"><i class="fas fa-users"></i><span>Users</span><span class="sidebar-badge" id="side-users-count">24</span></a>
+      <a href="programs.html" class="sidebar-link"><i class="fas fa-graduation-cap"></i><span>Programs</span><span class="sidebar-badge" id="side-programs-count">6</span></a>
+      <a href="notices.html" class="sidebar-link"><i class="fas fa-bell"></i><span>Notices</span><span class="sidebar-badge" id="side-notices-count">3</span></a>
+      <div class="sidebar-section-label">Content</div>
+      <a href="gallery.html" class="sidebar-link active"><i class="fas fa-images"></i><span>Gallery</span><span class="sidebar-badge" id="side-gallery-count">0</span></a>
+      <a href="team.html" class="sidebar-link"><i class="fas fa-user-friends"></i><span>Team</span><span class="sidebar-badge" id="side-team-count">0</span></a>
+      <a href="messages.html" class="sidebar-link"><i class="fas fa-envelope"></i><span>Messages</span><span class="sidebar-badge" id="side-messages-count">0</span></a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html" class="sidebar-link"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-toggle" id="sidebar-collapse"><i class="fas fa-chevron-left"></i><span>Collapse</span></button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        <div class="topbar-breadcrumb">Admin / <strong>Gallery</strong></div>
+      </div>
+      <div class="topbar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search images..."></div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn theme-toggle-btn"><i class="fas fa-moon"></i></button>
+        <button class="topbar-icon-btn"><i class="fas fa-bell"></i><span class="badge-dot"></span></button>
+        <div class="topbar-divider"></div>
+        <div class="topbar-profile"><div class="topbar-avatar">A</div><div class="topbar-profile-info"><div class="topbar-profile-name">Admin</div><div class="topbar-profile-role">Super Admin</div></div></div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header fade-in flex items-center justify-between gap-3">
+        <div>
+          <h1 class="page-title">Gallery</h1>
+          <p class="page-subtitle">Upload and manage images for your website gallery</p>
+        </div>
+        <button class="btn btn-primary" onclick="document.getElementById('gallery-file-input').click()"><i class="fas fa-cloud-upload-alt"></i> Upload Images</button>
+      </div>
+
+      <!-- Upload Zone -->
+      <div class="card fade-in mb-5">
+        <div class="card-body">
+          <div class="gallery-upload-zone" id="gallery-upload-zone">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h4>Drag &amp; Drop Images Here</h4>
+            <p>or click to browse files. Supports JPG, PNG, WebP (max 5MB)</p>
+            <input type="file" id="gallery-file-input" accept="image/*" multiple>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="card fade-in">
+        <div class="card-header flex items-center justify-between">
+          <h3>All Images <span class="badge badge-tomato ml-2" id="gal-count-badge">9</span></h3>
+          <select id="gallery-category-filter" class="form-control py-2">
+            <option value="">All Categories</option>
+            <option value="Events">Events</option>
+            <option value="Programs">Programs</option>
+            <option value="Community">Community</option>
+          </select>
+        </div>
+        <div class="card-body">
+          <div class="gallery-admin-grid">
+
+            <div data-gallery-item class="gallery-admin-item" data-category="Community">
+              <img src="https://images.pexels.com/photos/2341830/pexels-photo-2341830.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Community Prayer">
+              <div class="gallery-admin-actions">
+                <button class="gallery-admin-action-btn" data-action="edit-gallery" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="gallery-admin-action-btn danger" data-action="delete-gallery" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+
+            <div data-gallery-item class="gallery-admin-item" data-category="Events">
+              <img src="https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Charity Event">
+              <div class="gallery-admin-actions">
+                <button class="gallery-admin-action-btn" data-action="edit-gallery" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="gallery-admin-action-btn danger" data-action="delete-gallery" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+
+            <div data-gallery-item class="gallery-admin-item" data-category="Programs">
+              <img src="https://images.pexels.com/photos/930404/pexels-photo-930404.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Islamic Education">
+              <div class="gallery-admin-actions">
+                <button class="gallery-admin-action-btn" data-action="edit-gallery" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="gallery-admin-action-btn danger" data-action="delete-gallery" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+
+            <div data-gallery-item class="gallery-admin-item" data-category="Programs">
+              <img src="https://images.pexels.com/photos/6765164/pexels-photo-6765164.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Youth Program">
+              <div class="gallery-admin-actions">
+                <button class="gallery-admin-action-btn" data-action="edit-gallery" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="gallery-admin-action-btn danger" data-action="delete-gallery" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+
+            <div data-gallery-item class="gallery-admin-item" data-category="Events">
+              <img src="https://images.pexels.com/photos/6625936/pexels-photo-6625936.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Food Distribution">
+              <div class="gallery-admin-actions">
+                <button class="gallery-admin-action-btn" data-action="edit-gallery" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="gallery-admin-action-btn danger" data-action="delete-gallery" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+
+            <div data-gallery-item class="gallery-admin-item" data-category="Community">
+              <img src="https://images.pexels.com/photos/6198240/pexels-photo-6198240.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Community Gathering">
+              <div class="gallery-admin-actions">
+                <button class="gallery-admin-action-btn" data-action="edit-gallery" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="gallery-admin-action-btn danger" data-action="delete-gallery" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+
+            <div data-gallery-item class="gallery-admin-item" data-category="Programs">
+              <img src="https://images.pexels.com/photos/6195126/pexels-photo-6195126.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Quran Study">
+              <div class="gallery-admin-actions">
+                <button class="gallery-admin-action-btn" data-action="edit-gallery" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="gallery-admin-action-btn danger" data-action="delete-gallery" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+
+            <div data-gallery-item class="gallery-admin-item">
+              <img src="https://images.pexels.com/photos/6192330/pexels-photo-6192330.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Volunteer Work">
+              <div class="gallery-admin-actions">
+                <button class="gallery-admin-action-btn" data-action="edit-gallery" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="gallery-admin-action-btn danger" data-action="delete-gallery" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+
+            <div data-gallery-item class="gallery-admin-item">
+              <img src="https://images.pexels.com/photos/3777946/pexels-photo-3777946.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Interfaith Dialogue">
+              <div class="gallery-admin-actions">
+                <button class="gallery-admin-action-btn" data-action="edit-gallery" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="gallery-admin-action-btn danger" data-action="delete-gallery" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Gallery Image Modal -->
+  <div class="modal-overlay" id="edit-gallery-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Edit Image</h3>
+        <button class="modal-close" onclick="closeModal('edit-gallery-modal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><label>Caption / Alt Text</label><input type="text" id="edit-gallery-caption" class="form-control" placeholder="Enter image caption"></div>
+        <div class="form-group"><label>Category</label>
+          <select class="form-control"><option>Events</option><option>Programs</option><option>Community</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('edit-gallery-modal')">Cancel</button>
+        <button class="btn btn-primary" id="edit-gallery-save"><i class="fas fa-save"></i> Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

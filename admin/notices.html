@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notices - Peaceful Society Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script>
+    (function() {
+      const theme = localStorage.getItem('ps-admin-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'dark') document.documentElement.style.backgroundColor = '#0d1117';
+      
+      const sidebarState = localStorage.getItem('ps-sidebar');
+      if (sidebarState === 'collapsed') {
+        document.documentElement.classList.add('side-collapsed');
+      }
+
+      const customLogo = localStorage.getItem('ps-admin-logo');
+      if (customLogo) {
+        window.addEventListener('DOMContentLoaded', () => {
+          const logoBoxes = document.querySelectorAll('.sidebar-logo');
+          logoBoxes.forEach(box => {
+            box.innerHTML = `<img src="${customLogo}" alt="Logo">`;
+            box.style.background = 'none';
+          });
+        });
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><i class="fas fa-mosque"></i></div>
+      <span class="sidebar-brand">Peaceful Society</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+      <a href="users.html" class="sidebar-link"><i class="fas fa-users"></i><span>Users</span><span class="sidebar-badge" id="side-users-count">24</span></a>
+      <a href="programs.html" class="sidebar-link"><i class="fas fa-graduation-cap"></i><span>Programs</span><span class="sidebar-badge" id="side-programs-count">6</span></a>
+      <a href="notices.html" class="sidebar-link active"><i class="fas fa-bell"></i><span>Notices</span><span class="sidebar-badge" id="side-notices-count">3</span></a>
+      <div class="sidebar-section-label">Content</div>
+      <a href="gallery.html" class="sidebar-link"><i class="fas fa-images"></i><span>Gallery</span><span class="sidebar-badge" id="side-gallery-count">0</span></a>
+      <a href="team.html" class="sidebar-link"><i class="fas fa-user-friends"></i><span>Team</span><span class="sidebar-badge" id="side-team-count">0</span></a>
+      <a href="messages.html" class="sidebar-link"><i class="fas fa-envelope"></i><span>Messages</span><span class="sidebar-badge" id="side-messages-count">0</span></a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html" class="sidebar-link"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-toggle" id="sidebar-collapse"><i class="fas fa-chevron-left"></i><span>Collapse</span></button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        <div class="topbar-breadcrumb">Admin / <strong>Notices</strong></div>
+      </div>
+      <div class="topbar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search notices..."></div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn theme-toggle-btn"><i class="fas fa-moon"></i></button>
+        <button class="topbar-icon-btn"><i class="fas fa-bell"></i><span class="badge-dot"></span></button>
+        <div class="topbar-divider"></div>
+        <div class="topbar-profile"><div class="topbar-avatar">A</div><div class="topbar-profile-info"><div class="topbar-profile-name">Admin</div><div class="topbar-profile-role">Super Admin</div></div></div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header fade-in flex items-center justify-between gap-3">
+        <div>
+          <h1 class="page-title">Notices</h1>
+          <p class="page-subtitle">Create and manage organizational notices and announcements</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('add-notice-modal')"><i class="fas fa-plus"></i> Create Notice</button>
+      </div>
+
+      <div class="card fade-in">
+        <div class="card-header">
+          <h3>All Notices <span class="badge badge-primary ml-2" id="notice-count-badge">47</span></h3>
+          <select class="form-control w-auto py-2" id="status-filter">
+            <option value="">All Status</option>
+            <option value="Published">Published</option>
+            <option value="Draft">Draft</option>
+            <option value="Archived">Archived</option>
+          </select>
+        </div>
+        <div class="card-body p-0">
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr><th>Title</th><th>Date</th><th>Category</th><th>Status</th><th class="text-center">Views</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold text-secondary" data-field="notice-title">Eid ul-Fitr Celebration &amp; Community Gathering</td>
+                  <td data-field="notice-date">Apr 20, 2024</td>
+                  <td data-field="notice-cat"><span class="badge badge-accent">Event</span></td>
+                  <td><span class="badge badge-success">Published</span></td>
+                  <td class="text-center">342</td>
+                  <td>
+                    <button class="action-btn" data-action="edit-notice" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn" data-action="view-notice" title="View"><i class="fas fa-eye"></i></button>
+                    <button class="action-btn danger" data-action="delete-notice" title="Delete"><i class="fas fa-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-secondary" data-field="notice-title">Ramadan Iftar Program 2024</td>
+                  <td data-field="notice-date">Apr 15, 2024</td>
+                  <td data-field="notice-cat"><span class="badge badge-info">Program</span></td>
+                  <td><span class="badge badge-success">Published</span></td>
+                  <td class="text-center">528</td>
+                  <td>
+                    <button class="action-btn" data-action="edit-notice" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn" data-action="view-notice" title="View"><i class="fas fa-eye"></i></button>
+                    <button class="action-btn danger" data-action="delete-notice" title="Delete"><i class="fas fa-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-secondary" data-field="notice-title">Quran Study Circle - New Batch Enrollment</td>
+                  <td data-field="notice-date">Apr 10, 2024</td>
+                  <td data-field="notice-cat"><span class="badge badge-primary">Education</span></td>
+                  <td><span class="badge badge-success">Published</span></td>
+                  <td class="text-center">215</td>
+                  <td>
+                    <button class="action-btn" data-action="edit-notice" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn" data-action="view-notice" title="View"><i class="fas fa-eye"></i></button>
+                    <button class="action-btn danger" data-action="delete-notice" title="Delete"><i class="fas fa-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-secondary" data-field="notice-title">Annual Zakat Distribution Drive</td>
+                  <td data-field="notice-date">Apr 5, 2024</td>
+                  <td data-field="notice-cat"><span class="badge badge-accent">Charity</span></td>
+                  <td><span class="badge badge-success">Published</span></td>
+                  <td class="text-center">189</td>
+                  <td>
+                    <button class="action-btn" data-action="edit-notice" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn" data-action="view-notice" title="View"><i class="fas fa-eye"></i></button>
+                    <button class="action-btn danger" data-action="delete-notice" title="Delete"><i class="fas fa-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-secondary" data-field="notice-title">Youth Leadership Workshop</td>
+                  <td data-field="notice-date">Mar 28, 2024</td>
+                  <td data-field="notice-cat"><span class="badge badge-info">Program</span></td>
+                  <td><span class="badge badge-warning">Draft</span></td>
+                  <td class="text-center">0</td>
+                  <td>
+                    <button class="action-btn" data-action="edit-notice" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn" data-action="view-notice" title="View"><i class="fas fa-eye"></i></button>
+                    <button class="action-btn danger" data-action="delete-notice" title="Delete"><i class="fas fa-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-secondary" data-field="notice-title">Interfaith Dialogue: Building Bridges</td>
+                  <td data-field="notice-date">Mar 20, 2024</td>
+                  <td data-field="notice-cat"><span class="badge badge-info">Program</span></td>
+                  <td><span class="badge badge-success">Published</span></td>
+                  <td class="text-center">156</td>
+                  <td>
+                    <button class="action-btn" data-action="edit-notice" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button class="action-btn" data-action="view-notice" title="View"><i class="fas fa-eye"></i></button>
+                    <button class="action-btn danger" data-action="delete-notice" title="Delete"><i class="fas fa-trash"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="pagination">
+            <button class="pagination-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="pagination-btn active">1</button>
+            <button class="pagination-btn">2</button>
+            <button class="pagination-btn">3</button>
+            <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Notice Modal -->
+  <div class="modal-overlay" id="add-notice-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Create Notice</h3>
+        <button class="modal-close" onclick="closeModal('add-notice-modal')"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="add-notice-form">
+        <div class="modal-body">
+          <div class="form-group"><label>Notice Title *</label><input type="text" id="new-notice-title" class="form-control" placeholder="Enter notice title" required></div>
+          <div class="form-group"><label>Content</label><textarea id="new-notice-content" class="form-control" rows="4" placeholder="Write notice content"></textarea></div>
+          <div class="form-group"><label>Category</label>
+            <select id="new-notice-cat" class="form-control"><option>Event</option><option>Program</option><option>Education</option><option>Charity</option><option>General</option></select>
+          </div>
+          <div class="form-group"><label>Status</label>
+            <select id="new-notice-status" class="form-control"><option>Published</option><option>Draft</option></select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('add-notice-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-bullhorn"></i> Publish Notice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Notice Modal -->
+  <div class="modal-overlay" id="edit-notice-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Notice</h3>
+        <button class="modal-close" onclick="closeModal('edit-notice-modal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><label>Notice Title *</label><input type="text" id="edit-notice-title" class="form-control"></div>
+        <div class="form-group"><label>Content</label><textarea id="edit-notice-content" class="form-control" rows="4"></textarea></div>
+        <div class="form-group"><label>Status</label>
+          <select class="form-control"><option>Published</option><option>Draft</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('edit-notice-modal')">Cancel</button>
+        <button class="btn btn-primary" id="edit-notice-save"><i class="fas fa-save"></i> Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Notice Modal -->
+  <div class="modal-overlay" id="view-notice-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>View Notice</h3>
+        <button class="modal-close" onclick="closeModal('view-notice-modal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <h2 id="view-notice-title" class="prog-card-title mb-2"></h2>
+        <p id="view-notice-meta" class="text-muted mb-4 font-medium"></p>
+        <p id="view-notice-body" class="lh-loose text-muted">Full content would be stored and displayed here when connected to a backend.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('view-notice-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

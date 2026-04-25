@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Peaceful Society Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script>
+    (function() {
+      const theme = localStorage.getItem('ps-admin-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'dark') document.documentElement.style.backgroundColor = '#0d1117';
+      
+      const sidebarState = localStorage.getItem('ps-sidebar');
+      if (sidebarState === 'collapsed') {
+        document.documentElement.classList.add('side-collapsed');
+      }
+
+      const customLogo = localStorage.getItem('ps-admin-logo');
+      if (customLogo) {
+        window.addEventListener('DOMContentLoaded', () => {
+          const logoBoxes = document.querySelectorAll('.sidebar-logo');
+          logoBoxes.forEach(box => {
+            box.innerHTML = `<img src="${customLogo}" alt="Logo">`;
+            box.style.background = 'none';
+          });
+        });
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><i class="fas fa-mosque"></i></div>
+      <span class="sidebar-brand">Peaceful Society</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+      <a href="users.html" class="sidebar-link"><i class="fas fa-users"></i><span>Users</span><span class="sidebar-badge" id="side-users-count">24</span></a>
+      <a href="programs.html" class="sidebar-link"><i class="fas fa-graduation-cap"></i><span>Programs</span><span class="sidebar-badge" id="side-programs-count">6</span></a>
+      <a href="notices.html" class="sidebar-link"><i class="fas fa-bell"></i><span>Notices</span><span class="sidebar-badge" id="side-notices-count">3</span></a>
+      <div class="sidebar-section-label">Content</div>
+      <a href="gallery.html" class="sidebar-link"><i class="fas fa-images"></i><span>Gallery</span><span class="sidebar-badge" id="side-gallery-count">0</span></a>
+      <a href="team.html" class="sidebar-link"><i class="fas fa-user-friends"></i><span>Team</span><span class="sidebar-badge" id="side-team-count">0</span></a>
+      <a href="messages.html" class="sidebar-link"><i class="fas fa-envelope"></i><span>Messages</span><span class="sidebar-badge" id="side-messages-count">0</span></a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html" class="sidebar-link active"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-toggle" id="sidebar-collapse"><i class="fas fa-chevron-left"></i><span>Collapse</span></button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        <div class="topbar-breadcrumb">Admin / <strong>Settings</strong></div>
+      </div>
+      <div class="topbar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search settings..."></div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn theme-toggle-btn"><i class="fas fa-moon"></i></button>
+        <button class="topbar-icon-btn"><i class="fas fa-bell"></i><span class="badge-dot"></span></button>
+        <div class="topbar-divider"></div>
+        <div class="topbar-profile"><div class="topbar-avatar">A</div><div class="topbar-profile-info"><div class="topbar-profile-name">Admin</div><div class="topbar-profile-role">Super Admin</div></div></div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header fade-in">
+        <h1 class="page-title">Settings</h1>
+        <p class="page-subtitle">Manage your account and application preferences</p>
+      </div>
+
+      <div class="two-col">
+
+        <!-- Left: Profile + Preferences -->
+        <div>
+          <!-- Profile Section -->
+          <div class="card fade-in mb-5">
+            <div class="card-header">
+              <h3><i class="fas fa-user text-primary mr-2"></i>Profile Information</h3>
+            </div>
+            <div class="card-body">
+              <div class="flex items-center gap-4 mb-5">
+                <div class="avatar-lg bg-grad-primary">A</div>
+                <div>
+                  <h4 class="prog-card-title mb-1">Admin User</h4>
+                  <p class="text-muted font-medium">admin@peacefulsociety.org</p>
+                  <span class="badge badge-accent mt-1">Super Admin</span>
+                </div>
+              </div>
+              <form id="profile-form">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-control" value="Admin User">
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" class="form-control" value="admin@peacefulsociety.org">
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" class="form-control" value="+880 1234-567890">
+              </div>
+              <div class="form-group">
+                <label>Organization Name</label>
+                <input type="text" class="form-control" value="Peaceful Society">
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="card fade-in">
+            <div class="card-header">
+              <h3><i class="fas fa-shield-alt text-accent mr-2"></i>Security</h3>
+            </div>
+            <div class="card-body">
+              <form id="password-form">
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="current-password" class="form-control" placeholder="Enter current password">
+              </div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="new-password" class="form-control" placeholder="Enter new password">
+              </div>
+              <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password" id="confirm-password" class="form-control" placeholder="Confirm new password">
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fas fa-lock"></i> Update Password</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Preferences + Notifications -->
+        <div>
+          <!-- Appearance -->
+          <div class="card fade-in delay-1 mb-5">
+            <div class="card-header">
+              <h3><i class="fas fa-image text-primary mr-2"></i>Organization Branding</h3>
+            </div>
+            <div class="card-body">
+              <div class="flex flex-col items-center gap-4 py-3">
+                <div class="sidebar-logo" id="logo-preview-box">
+                   <i class="fas fa-mosque"></i>
+                </div>
+                <div class="text-center">
+                  <p class="text-muted text-sm mb-3">Supported format: <strong>PNG</strong></p>
+                  <input type="file" id="logo-upload" accept="image/png">
+                  <button class="btn btn-primary btn-sm" onclick="document.getElementById('logo-upload').click()">
+                    <i class="fas fa-upload"></i> Change Logo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appearance -->
+          <div class="card fade-in delay-1 mb-5">
+            <div class="card-header">
+              <h3><i class="fas fa-palette text-primary mr-2"></i>Appearance</h3>
+            </div>
+            <div class="card-body">
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <h4>Dark Mode</h4>
+                  <p>Switch between light and dark theme</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" class="theme-toggle-switch">
+                  <span class="toggle-slider"></span>
+                </label>
+                <!-- theme switch auto-wired by admin.js -->
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <h4>Compact Sidebar</h4>
+                  <p>Use collapsed sidebar by default</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" class="sidebar-toggle-switch">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <h4>Animations</h4>
+                  <p>Enable smooth page transitions</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" class="notif-toggle" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="card fade-in delay-2 mb-5">
+            <div class="card-header">
+              <h3><i class="fas fa-bell text-accent mr-2"></i>Notifications</h3>
+            </div>
+            <div class="card-body">
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <h4>Email Notifications</h4>
+                  <p>Receive email for new messages</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" class="notif-toggle" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <h4>New User Alerts</h4>
+                  <p>Get notified when users register</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" class="notif-toggle" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <h4>Notice Reminders</h4>
+                  <p>Remind about draft notices</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" class="notif-toggle">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <h4>Weekly Reports</h4>
+                  <p>Receive weekly activity summary</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" class="notif-toggle" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="card fade-in delay-3 card-danger">
+            <div class="card-header">
+              <h3 class="text-error"><i class="fas fa-exclamation-triangle mr-2"></i>Danger Zone</h3>
+            </div>
+            <div class="card-body">
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <h4>Export Data</h4>
+                  <p>Download all your data as JSON</p>
+                </div>
+                <button class="btn btn-sm btn-outline" onclick="showToast('info','Export','Data export has been initiated')"><i class="fas fa-download"></i> Export</button>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <h4>Delete Account</h4>
+                  <p>Permanently delete your admin account</p>
+                </div>
+                <button class="btn btn-sm btn-danger-soft" onclick="showToast('error','Action Blocked','Account deletion requires confirmation from super admin')"><i class="fas fa-trash"></i> Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

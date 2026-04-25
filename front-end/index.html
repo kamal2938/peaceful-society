@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peaceful Society</title>
+  <meta name="description"
+    content="Peaceful Society - An Islamic organization dedicated to building a peaceful society through faith, education, charity, and community service.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!--------- Loading Screen ----->
+  <div class="loading-screen" id="loading-screen">
+    <div class="islamic-container">
+      <div class="star-loader">
+        <div class="square"></div>
+        <div class="square"></div>
+      </div>
+      <div class="inner-glow"></div>
+    </div>
+    <h2 class="islamic-text">Loading</h2>
+    <div class="progress-line"></div>
+  </div>
+
+  <!---------- Navbar ---------->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <span class="logo-icon"><i class="fas fa-mosque"></i></span>
+        <span data-en="Peaceful Society" data-bn="শান্তিপূর্ণ সমাজ">Peaceful Society</span>
+      </a>
+      <div class="navbar-links">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="program.html" data-en="Program" data-bn="প্রোগ্রাম">Program</a>
+        <a href="notice.html" data-en="Notice" data-bn="নোটিশ">Notice</a>
+        <a href="gallery.html" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+        <a href="about.html" data-en="About" data-bn="সম্পর্কে">About</a>
+        <a href="contact.html" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+      </div>
+      <div class="navbar-actions">
+        <a href="login.html" class="auth-icon" title="Login"><i class="fas fa-sign-in-alt"></i></a>
+        <a href="signup.html" class="auth-icon" title="Register"><i class="fas fa-user-plus"></i></a>
+        <button class="lang-toggle" id="lang-toggle" title="Toggle Language">BN</button>
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!---------- Mobile Menu --------->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+    <a href="program.html" data-en="Program" data-bn="প্রোগ্রাম">Program</a>
+    <a href="notice.html" data-en="Notice" data-bn="নোটিশ">Notice</a>
+    <a href="gallery.html" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+    <a href="about.html" data-en="About" data-bn="সম্পর্কে">About</a>
+    <a href="contact.html" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+  </div>
+
+  <!-------- Hero Section -------->
+  <section class="hero islamic-pattern">
+    <div class="hero-content">
+      <p class="hero-bismillah">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616;
+        &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1606;&#1616;
+        &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</p>
+      <h1 class="hero-title" data-en='Building a <span class="highlight">Peaceful Society</span> Through Faith & Unity'
+        data-bn='বিশ্বাস ও ঐক্যের মাধ্যমে একটি <span class="highlight">শান্তিপূর্ণ সমাজ</span> গড়ে তোলা'>Building a
+        <span class="highlight">Peaceful Society</span> Through Faith & Unity
+      </h1>
+      <p class="hero-subtitle"
+        data-en="Join us in spreading the message of peace, compassion, and unity. Together we can build a society rooted in Islamic values and service to humanity."
+        data-bn="শান্তি, সহমতি এবং ঐক্যের বার্তা ছড়িয়ে দিতে আমাদের সাথে যোগ দিন। একসাথে আমরা ইসলামি মূল্যবোধ ও মানবতার সেবায় একটি সমাজ গড়ে তুলতে পারি।">
+        Join us in spreading the message of peace, compassion, and unity. Together we can build a society rooted in
+        Islamic values and service to humanity.</p>
+      <div class="hero-buttons">
+        <a href="contact.html" class="btn btn-primary"><i class="fas fa-hand-holding-heart"></i> <span data-en="Join Us"
+            data-bn="যোগ দিন">Join Us</span></a>
+        <a href="about.html" class="btn btn-outline"><i class="fas fa-book-open"></i> <span data-en="Learn More"
+            data-bn="আরও জানুন">Learn More</span></a>
+      </div>
+    </div>
+
+    <!--------- Mosque Silhouette SVG -------->
+    <svg class="hero-decoration" viewBox="0 0 1440 200" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 200V160L60 140L80 100L100 140L120 120L140 80L160 120L180 140L240 160V200H0Z" />
+      <path d="M300 200V140L340 100L360 60L380 100L420 140V200H300Z" />
+      <path d="M500 200V160L540 130L560 80L580 40L600 80L620 130L660 160V200H500Z" />
+      <path d="M720 200V120L760 80L780 40L800 20L820 40L840 80L880 120V200H720Z" />
+      <path d="M940 200V160L980 130L1000 80L1020 40L1040 80L1060 130L1100 160V200H940Z" />
+      <path d="M1160 200V140L1200 100L1220 60L1240 100L1280 140V200H1160Z" />
+      <path d="M1340 200V160L1380 140L1400 100L1420 140L1440 160V200H1340Z" />
+    </svg>
+  </section>
+
+  <!-------- Featured Programs -------->
+  <section class="section bg-secondary geometric-bg">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label" data-en="Our Programs" data-bn="আমাদের প্রোগ্রাম">Our Programs</span>
+        <h2 class="section-title" data-en="Serving Faith & Community" data-bn="বিশ্বাস ও সম্প্রদায়ের সেবা">Serving
+          Faith & Community</h2>
+        <p class="section-desc"
+          data-en="We are committed to uplifting our community through education, charity, dawah, and social welfare programs."
+          data-bn="আমরা শিক্ষা, দাতব্য, দাওয়াহ এবং সামাজিক কল্যাণ প্রোগ্রামের মাধ্যমে আমাদের সম্প্রদায়কে উন্নত করতে প্রতিশ্রুতিবদ্ধ।">
+          We are committed to uplifting our community through education, charity, dawah, and social welfare programs.
+        </p>
+      </div>
+
+      <div class="grid-4" id="dynamic-programs-grid">
+        <div class="card program-card fade-in delay-1">
+          <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3 class="card-title" data-en="Islamic Education" data-bn="ইসলামি শিক্ষা">Islamic Education</h3>
+          <p class="card-text"
+            data-en="Quran classes, Islamic studies, and educational programs for all ages to nurture knowledge and faith."
+            data-bn="সকল বয়সের জন্য কুরআন ক্লাস, ইসলামি শিক্ষা এবং শিক্ষামূলক প্রোগ্রাম।">Quran classes, Islamic
+            studies, and educational programs for all ages to nurture knowledge and faith.</p>
+        </div>
+
+        <div class="card program-card fade-in delay-2">
+          <div class="card-icon bg-accent-light"><i class="fas fa-hand-holding-heart"></i></div>
+          <h3 class="card-title" data-en="Charity & Welfare" data-bn="দাতব্য ও কল্যাণ">Charity & Welfare</h3>
+          <p class="card-text"
+            data-en="Zakat distribution, food drives, and financial support for those in need in our community."
+            data-bn="যাকাত বিতরণ, খাদ্য সহায়তা এবং অভাবীদের আর্থিক সহায়তা।">Zakat distribution, food drives, and
+            financial support for those in need in our community.</p>
+        </div>
+
+        <div class="card program-card fade-in delay-3">
+          <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
+          <h3 class="card-title" data-en="Dawah" data-bn="দাওয়াহ">Dawah</h3>
+          <p class="card-text"
+            data-en="Spreading the beautiful message of Islam through outreach, dialogue, and community engagement."
+            data-bn="আউটরিচ, সংলাপ এবং সম্প্রদায় সম্পৃক্ততার মাধ্যমে ইসলামের সুন্দর বার্তা ছড়িয়ে দেওয়া।">Spreading
+            the beautiful message of Islam through outreach, dialogue, and community engagement.</p>
+        </div>
+
+        <div class="card program-card fade-in delay-4">
+          <div class="card-icon bg-accent-light"><i class="fas fa-users"></i></div>
+          <h3 class="card-title" data-en="Community Service" data-bn="সম্প্রদায় সেবা">Community Service</h3>
+          <p class="card-text"
+            data-en="Youth programs, family counseling, and social events that strengthen community bonds."
+            data-bn="যুব প্রোগ্রাম, পারিবারিক পরামর্শ এবং সামাজিক অনুষ্ঠান যা সম্প্রদায়ের বন্ধন মজবুত করে।">Youth
+            programs, family counseling, and social events that strengthen community bonds.</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-6 fade-in">
+        <a href="program.html" class="btn btn-outline-green"><span data-en="View All Programs"
+            data-bn="সকল প্রোগ্রাম দেখুন">View All Programs</span> <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!------- Latest Notices -------->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label" data-en="Latest Updates" data-bn="সর্বশেষ আপডেট">Latest Updates</span>
+        <h2 class="section-title" data-en="Recent Notices" data-bn="সাম্প্রতিক নোটিশ">Recent Notices</h2>
+      </div>
+
+      <div class="notice-list-container" id="dynamic-notices-list">
+        <div class="notice-item fade-in delay-1">
+          <div class="notice-date">
+            <span class="day">15</span>
+            <span class="month" data-en="Apr" data-bn="এপ্রি">Apr</span>
+          </div>
+          <div class="notice-content">
+            <h4 class="notice-title" data-en="Ramadan Iftar Program 2024" data-bn="রমজান ইফতার প্রোগ্রাম ২০২৪">Ramadan
+              Iftar Program 2024</h4>
+            <p class="notice-meta" data-en="Community iftar gathering every Saturday during Ramadan"
+              data-bn="রমজানে প্রতি শনিবার সম্প্রদায় ইফতার সমাবেশ">Community iftar gathering every Saturday during
+              Ramadan</p>
+          </div>
+          <a href="notice.html" class="notice-link"><span data-en="View" data-bn="দেখুন">View</span> <i
+              class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="notice-item fade-in delay-2">
+          <div class="notice-date">
+            <span class="day">10</span>
+            <span class="month" data-en="Apr" data-bn="এপ্রি">Apr</span>
+          </div>
+          <div class="notice-content">
+            <h4 class="notice-title" data-en="Quran Study Circle - New Batch"
+              data-bn="কুরআন অধ্যয়ন বৃত্ত - নতুন ব্যাচ">Quran Study Circle - New Batch</h4>
+            <p class="notice-meta" data-en="Enrollment open for the new Quran study circle starting this month"
+              data-bn="এই মাসে শুরু হওয়া নতুন কুরআন অধ্যয়ন বৃত্তে ভর্তি চলছে">Enrollment open for the new Quran study
+              circle starting this month</p>
+          </div>
+          <a href="notice.html" class="notice-link"><span data-en="View" data-bn="দেখুন">View</span> <i
+              class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="notice-item fade-in delay-3">
+          <div class="notice-date">
+            <span class="day">05</span>
+            <span class="month" data-en="Apr" data-bn="এপ্রি">Apr</span>
+          </div>
+          <div class="notice-content">
+            <h4 class="notice-title" data-en="Zakat Distribution Drive" data-bn="যাকাত বিতরণ অভিযান">Zakat Distribution
+              Drive</h4>
+            <p class="notice-meta" data-en="Annual zakat collection and distribution for underprivileged families"
+              data-bn="অসহায় পরিবারের জন্য বার্ষিক যাকাত সংগ্রহ ও বিতরণ">Annual zakat collection and distribution for
+              underprivileged families</p>
+          </div>
+          <a href="notice.html" class="notice-link"><span data-en="View" data-bn="দেখুন">View</span> <i
+              class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="text-center mt-6 fade-in">
+        <a href="notice.html" class="btn btn-outline-green"><span data-en="All Notices" data-bn="সকল নোটিশ">All
+            Notices</span> <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-------- Gallery Preview -------->
+  <section class="section bg-secondary geometric-bg">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label" data-en="Our Gallery" data-bn="আমাদের গ্যালারি">Our Gallery</span>
+        <h2 class="section-title" data-en="Moments of Faith & Unity" data-bn="বিশ্বাস ও ঐক্যের মুহূর্ত">Moments of Faith
+          & Unity</h2>
+      </div>
+
+      <div class="gallery-grid" id="dynamic-gallery-grid">
+        <div class="gallery-item fade-in delay-1">
+          <img src="https://images.pexels.com/photos/2341830/pexels-photo-2341830.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Community Prayer">
+          <div class="gallery-overlay"><span data-en="Community Prayer" data-bn="সম্প্রদায় নামাজ">Community
+              Prayer</span></div>
+        </div>
+        <div class="gallery-item fade-in delay-2">
+          <img src="https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Charity Event">
+          <div class="gallery-overlay"><span data-en="Charity Event" data-bn="দাতব্য অনুষ্ঠান">Charity Event</span>
+          </div>
+        </div>
+        <div class="gallery-item fade-in delay-3">
+          <img src="https://images.pexels.com/photos/930404/pexels-photo-930404.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Islamic Education">
+          <div class="gallery-overlay"><span data-en="Islamic Education" data-bn="ইসলামি শিক্ষা">Islamic
+              Education</span></div>
+        </div>
+      </div>
+
+      <div class="text-center mt-6 fade-in">
+        <a href="gallery.html" class="btn btn-outline-green"><span data-en="View Full Gallery"
+            data-bn="সম্পূর্ণ গ্যালারি দেখুন">View Full Gallery</span> <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-------- CTA Section -------->
+  <section class="section bg-gradient-primary">
+    <div class="container fade-in">
+      <h2 class="title-responsive" data-en="Join Our Mission of Peace" data-bn="শান্তির আমাদের মিশনে যোগ দিন">Join Our
+        Mission of Peace</h2>
+      <p class="text-white-muted"
+        data-en="Be part of a community that strives to make the world a better place through faith, compassion, and service."
+        data-bn="এমন একটি সম্প্রদায়ের অংশ হন যা বিশ্বাস, সহমতি এবং সেবার মাধ্যমে বিশ্বকে আরও ভালো জায়গা করতে চায়।">Be
+        part of a community that strives to make the world a better place through faith, compassion, and service.</p>
+      <a href="contact.html" class="btn btn-primary"><i class="fas fa-hands-helping"></i> <span data-en="Get Involved"
+          data-bn="জড়িত হন">Get Involved</span></a>
+    </div>
+  </section>
+
+  <!-------- Footer --------->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3><i class="fas fa-mosque icon-accent"></i>Peaceful Society</h3>
+        <p data-en="Building a peaceful society through faith, unity, and service to humanity. We are dedicated to spreading the message of Islam through education, charity, and community service."
+          data-bn="বিশ্বাস, ঐক্য এবং মানবতার সেবার মাধ্যমে একটি শান্তিপূর্ণ সমাজ গড়ে তোলা। আমরা শিক্ষা, দাতব্য এবং সম্প্রদায় সেবার মাধ্যমে ইসলামের বার্তা ছড়িয়ে দিতে প্রতিশ্রুতিবদ্ধ।">
+          Building a peaceful society through faith, unity, and service to humanity. We are dedicated to spreading the
+          message of Islam through education, charity, and community service.</p>
+        <div class="footer-quote">
+          <span data-en='"Indeed, with hardship comes ease." — Quran 94:6'
+            data-bn='"নিশ্চয়ই কষ্টের সাথে স্বস্তি আছে।" — কুরআন ৯৪:৬'>"Indeed, with hardship comes ease." — Quran
+            94:6</span>
+        </div>
+      </div>
+      <div>
+        <h4 data-en="Quick Links" data-bn="দ্রুত লিংক">Quick Links</h4>
+        <div class="footer-links">
+          <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+          <a href="program.html" data-en="Programs" data-bn="প্রোগ্রাম">Programs</a>
+          <a href="notice.html" data-en="Notices" data-bn="নোটিশ">Notices</a>
+          <a href="gallery.html" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+          <a href="about.html" data-en="About Us" data-bn="সম্পর্কে">About Us</a>
+          <a href="contact.html" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-en="Programs" data-bn="প্রোগ্রাম">Programs</h4>
+        <div class="footer-links">
+          <a href="program.html" data-en="Islamic Education" data-bn="ইসলামি শিক্ষা">Islamic Education</a>
+          <a href="program.html" data-en="Charity & Welfare" data-bn="দাতব্য ও কল্যাণ">Charity & Welfare</a>
+          <a href="program.html" data-en="Dawah" data-bn="দাওয়াহ">Dawah</a>
+          <a href="program.html" data-en="Community Service" data-bn="সম্প্রদায় সেবা">Community Service</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-en="Contact Info" data-bn="যোগাযোগ তথ্য">Contact Info</h4>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span data-en="Dhaka, Bangladesh"
+            data-bn="ঢাকা, বাংলাদেশ">Dhaka, Bangladesh</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+880 1234-567890</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@peacefulsociety.org</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-en="2024 Peaceful Society. All rights reserved." data-bn="২০২৪ শান্তিপূর্ণ সমাজ। সর্বস্বত্ব সংরক্ষিত।">
+        2024 Peaceful Society. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script type="module" src="assets/js/script.js"></script>
+
+</body>
+
+</html>

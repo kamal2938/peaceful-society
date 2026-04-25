@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Management - Peaceful Society Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script>
+    (function() {
+      const theme = localStorage.getItem('ps-admin-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'dark') document.documentElement.style.backgroundColor = '#0d1117';
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><i class="fas fa-mosque"></i></div>
+      <span class="sidebar-brand">Peaceful Society</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+      <a href="users.html" class="sidebar-link"><i class="fas fa-users"></i><span>Users</span><span class="sidebar-badge" id="side-users-count">0</span></a>
+      <a href="programs.html" class="sidebar-link"><i class="fas fa-graduation-cap"></i><span>Programs</span><span class="sidebar-badge" id="side-programs-count">0</span></a>
+      <a href="notices.html" class="sidebar-link"><i class="fas fa-bell"></i><span>Notices</span><span class="sidebar-badge" id="side-notices-count">0</span></a>
+      <div class="sidebar-section-label">Content</div>
+      <a href="gallery.html" class="sidebar-link"><i class="fas fa-images"></i><span>Gallery</span><span class="sidebar-badge" id="side-gallery-count">0</span></a>
+      <a href="team.html" class="sidebar-link active"><i class="fas fa-user-friends"></i><span>Team</span><span class="sidebar-badge" id="side-team-count">0</span></a>
+      <a href="messages.html" class="sidebar-link"><i class="fas fa-envelope"></i><span>Messages</span><span class="sidebar-badge" id="side-messages-count">0</span></a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html" class="sidebar-link"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-toggle" id="sidebar-collapse"><i class="fas fa-chevron-left"></i><span>Collapse</span></button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        <div class="topbar-breadcrumb">Admin / <strong>Team</strong></div>
+      </div>
+      <div class="topbar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search members..."></div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn theme-toggle-btn"><i class="fas fa-moon"></i></button>
+        <button class="topbar-icon-btn"><i class="fas fa-bell"></i><span class="badge-dot"></span></button>
+        <div class="topbar-divider"></div>
+        <div class="topbar-profile"><div class="topbar-avatar">A</div><div class="topbar-profile-info"><div class="topbar-profile-name">Admin</div><div class="topbar-profile-role">Super Admin</div></div></div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header fade-in flex items-center justify-between gap-3">
+        <div>
+          <h1 class="page-title">Dedicated Leaders <span class="badge badge-primary ml-2 font-medium" id="team-count-badge">0</span></h1>
+          <p class="page-subtitle">Manage organizational leadership and team members</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('add-member-modal')"><i class="fas fa-plus"></i> Add Member</button>
+      </div>
+
+      <div class="grid-3" id="team-grid">
+        <!-- Team members will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Member Modal -->
+  <div class="modal-overlay" id="add-member-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Team Member</h3>
+        <button class="modal-close" onclick="closeModal('add-member-modal')"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="add-member-form">
+        <div class="modal-body">
+          <div class="form-group"><label>Full Name *</label><input type="text" id="new-member-name" class="form-control" placeholder="Enter name" required></div>
+          <div class="form-group"><label>Role / Designation *</label><input type="text" id="new-member-role" class="form-control" placeholder="e.g. Chairman" required></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('add-member-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Member Modal -->
+  <div class="modal-overlay" id="edit-member-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Member</h3>
+        <button class="modal-close" onclick="closeModal('edit-member-modal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-member-id">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="edit-member-name" class="form-control"></div>
+        <div class="form-group"><label>Role / Designation *</label><input type="text" id="edit-member-role" class="form-control"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('edit-member-modal')">Cancel</button>
+        <button class="btn btn-primary" id="edit-member-save"><i class="fas fa-save"></i> Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

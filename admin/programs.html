@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programs - Peaceful Society Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script>
+    (function() {
+      const theme = localStorage.getItem('ps-admin-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'dark') document.documentElement.style.backgroundColor = '#0d1117';
+      
+      const sidebarState = localStorage.getItem('ps-sidebar');
+      if (sidebarState === 'collapsed') {
+        document.documentElement.classList.add('side-collapsed');
+      }
+
+      const customLogo = localStorage.getItem('ps-admin-logo');
+      if (customLogo) {
+        window.addEventListener('DOMContentLoaded', () => {
+          const logoBoxes = document.querySelectorAll('.sidebar-logo');
+          logoBoxes.forEach(box => {
+            box.innerHTML = `<img src="${customLogo}" alt="Logo">`;
+            box.style.background = 'none';
+          });
+        });
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><i class="fas fa-mosque"></i></div>
+      <span class="sidebar-brand">Peaceful Society</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+      <a href="users.html" class="sidebar-link"><i class="fas fa-users"></i><span>Users</span><span class="sidebar-badge" id="side-users-count">24</span></a>
+      <a href="programs.html" class="sidebar-link active"><i class="fas fa-graduation-cap"></i><span>Programs</span><span class="sidebar-badge" id="side-programs-count">6</span></a>
+      <a href="notices.html" class="sidebar-link"><i class="fas fa-bell"></i><span>Notices</span><span class="sidebar-badge" id="side-notices-count">3</span></a>
+      <div class="sidebar-section-label">Content</div>
+      <a href="gallery.html" class="sidebar-link"><i class="fas fa-images"></i><span>Gallery</span><span class="sidebar-badge" id="side-gallery-count">0</span></a>
+      <a href="team.html" class="sidebar-link"><i class="fas fa-user-friends"></i><span>Team</span><span class="sidebar-badge" id="side-team-count">0</span></a>
+      <a href="messages.html" class="sidebar-link"><i class="fas fa-envelope"></i><span>Messages</span><span class="sidebar-badge" id="side-messages-count">0</span></a>
+      <div class="sidebar-section-label">System</div>
+      <a href="settings.html" class="sidebar-link"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="sidebar-toggle" id="sidebar-collapse"><i class="fas fa-chevron-left"></i><span>Collapse</span></button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        <div class="topbar-breadcrumb">Admin / <strong>Programs</strong></div>
+      </div>
+      <div class="topbar-search"><i class="fas fa-search"></i><input type="text" placeholder="Search programs..."></div>
+      <div class="topbar-right">
+        <button class="topbar-icon-btn theme-toggle-btn"><i class="fas fa-moon"></i></button>
+        <button class="topbar-icon-btn"><i class="fas fa-bell"></i><span class="badge-dot"></span></button>
+        <div class="topbar-divider"></div>
+        <div class="topbar-profile"><div class="topbar-avatar">A</div><div class="topbar-profile-info"><div class="topbar-profile-name">Admin</div><div class="topbar-profile-role">Super Admin</div></div></div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header fade-in flex items-center justify-between gap-3">
+        <div>
+          <h1 class="page-title">Programs <span class="badge badge-primary ml-2 font-medium" id="prog-count-badge">6</span></h1>
+          <p class="page-subtitle">Manage all organizational programs and activities</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('add-program-modal')"><i class="fas fa-plus"></i> Add Program</button>
+      </div>
+
+      <div class="grid-3">
+
+        <div data-program-item class="card fade-in">
+          <div class="card-body">
+            <div class="flex items-center justify-between mb-4">
+              <div class="prog-card-icon bg-primary-50 text-primary"><i class="fas fa-graduation-cap"></i></div>
+              <span class="badge badge-success">Active</span>
+            </div>
+            <h3 class="prog-card-title mb-2" data-field="prog-name">Islamic Education</h3>
+            <p class="prog-card-desc text-muted mb-4" data-field="prog-desc">Quran classes, Islamic studies, and educational programs for all ages to nurture knowledge and faith.</p>
+            <div class="flex items-center justify-between prog-card-footer">
+              <span class="text-muted"><i class="fas fa-users mr-1"></i> 120 enrolled</span>
+              <div class="flex gap-1">
+                <button class="action-btn" data-action="edit-program" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="action-btn danger" data-action="delete-program" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-program-item class="card fade-in delay-1">
+          <div class="card-body">
+            <div class="flex items-center justify-between mb-4">
+              <div class="prog-card-icon bg-accent-50 text-accent"><i class="fas fa-hand-holding-heart"></i></div>
+              <span class="badge badge-success">Active</span>
+            </div>
+            <h3 class="prog-card-title mb-2" data-field="prog-name">Charity &amp; Welfare</h3>
+            <p class="prog-card-desc text-muted mb-4" data-field="prog-desc">Zakat distribution, food drives, and financial support for those in need in our community.</p>
+            <div class="flex items-center justify-between prog-card-footer">
+              <span class="text-muted"><i class="fas fa-users mr-1"></i> 85 families</span>
+              <div class="flex gap-1">
+                <button class="action-btn" data-action="edit-program" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="action-btn danger" data-action="delete-program" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-program-item class="card fade-in delay-2">
+          <div class="card-body">
+            <div class="flex items-center justify-between mb-4">
+              <div class="prog-card-icon bg-primary-50 text-primary"><i class="fas fa-bullhorn"></i></div>
+              <span class="badge badge-success">Active</span>
+            </div>
+            <h3 class="prog-card-title mb-2" data-field="prog-name">Dawah &amp; Outreach</h3>
+            <p class="prog-card-desc text-muted mb-4" data-field="prog-desc">Spreading the beautiful message of Islam through outreach, dialogue, and community engagement.</p>
+            <div class="flex items-center justify-between prog-card-footer">
+              <span class="text-muted"><i class="fas fa-users mr-1"></i> 30 volunteers</span>
+              <div class="flex gap-1">
+                <button class="action-btn" data-action="edit-program" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="action-btn danger" data-action="delete-program" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-program-item class="card fade-in">
+          <div class="card-body">
+            <div class="flex items-center justify-between mb-4">
+              <div class="prog-card-icon bg-accent-50 text-accent"><i class="fas fa-users"></i></div>
+              <span class="badge badge-success">Active</span>
+            </div>
+            <h3 class="prog-card-title mb-2" data-field="prog-name">Community Service</h3>
+            <p class="prog-card-desc text-muted mb-4" data-field="prog-desc">Youth programs, family counseling, and social events that strengthen community bonds.</p>
+            <div class="flex items-center justify-between prog-card-footer">
+              <span class="text-muted"><i class="fas fa-users mr-1"></i> 200 members</span>
+              <div class="flex gap-1">
+                <button class="action-btn" data-action="edit-program" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="action-btn danger" data-action="delete-program" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-program-item class="card fade-in delay-1">
+          <div class="card-body">
+            <div class="flex items-center justify-between mb-4">
+              <div class="prog-card-icon bg-primary-50 text-primary"><i class="fas fa-mosque"></i></div>
+              <span class="badge badge-warning">Upcoming</span>
+            </div>
+            <h3 class="prog-card-title mb-2" data-field="prog-name">Ramadan Iftar Program</h3>
+            <p class="prog-card-desc text-muted mb-4" data-field="prog-desc">Community iftar gatherings every Saturday during the blessed month of Ramadan.</p>
+            <div class="flex items-center justify-between prog-card-footer">
+              <span class="text-muted"><i class="fas fa-calendar mr-1"></i> Starts Apr 15</span>
+              <div class="flex gap-1">
+                <button class="action-btn" data-action="edit-program" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="action-btn danger" data-action="delete-program" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-program-item class="card fade-in delay-2">
+          <div class="card-body">
+            <div class="flex items-center justify-between mb-4">
+              <div class="prog-card-icon bg-accent-50 text-accent"><i class="fas fa-book-open"></i></div>
+              <span class="badge badge-success">Active</span>
+            </div>
+            <h3 class="prog-card-title mb-2" data-field="prog-name">Quran Study Circle</h3>
+            <p class="prog-card-desc text-muted mb-4" data-field="prog-desc">Weekly study circles for in-depth Quran learning and Tafseer sessions.</p>
+            <div class="flex items-center justify-between prog-card-footer">
+              <span class="text-muted"><i class="fas fa-users mr-1"></i> 45 students</span>
+              <div class="flex gap-1">
+                <button class="action-btn" data-action="edit-program" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="action-btn danger" data-action="delete-program" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Program Modal -->
+  <div class="modal-overlay" id="add-program-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add New Program</h3>
+        <button class="modal-close" onclick="closeModal('add-program-modal')"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="add-program-form">
+        <div class="modal-body">
+          <div class="form-group"><label>Program Name *</label><input type="text" id="new-prog-name" class="form-control" placeholder="Enter program name" required></div>
+          <div class="form-group"><label>Description</label><textarea id="new-prog-desc" class="form-control" rows="3" placeholder="Describe the program"></textarea></div>
+          <div class="form-group"><label>Category</label>
+            <select id="new-prog-cat" class="form-control">
+              <option>Education</option><option>Charity</option><option>Dawah</option><option>Community Service</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Status</label>
+            <select id="new-prog-status" class="form-control"><option>Active</option><option>Upcoming</option><option>Inactive</option></select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('add-program-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Program</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Program Modal -->
+  <div class="modal-overlay" id="edit-program-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Program</h3>
+        <button class="modal-close" onclick="closeModal('edit-program-modal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-prog-id">
+        <div class="form-group"><label>Program Name *</label><input type="text" id="edit-prog-name" class="form-control"></div>
+        <div class="form-group"><label>Description</label><textarea id="edit-prog-desc" class="form-control" rows="3"></textarea></div>
+        <div class="form-group"><label>Status</label>
+          <select id="edit-prog-status" class="form-control"><option>Active</option><option>Upcoming</option><option>Inactive</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('edit-program-modal')">Cancel</button>
+        <button class="btn btn-primary" id="edit-program-save"><i class="fas fa-save"></i> Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

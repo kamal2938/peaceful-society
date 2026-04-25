@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Peaceful Society</title>
+  <meta name="description" content="Create an account with Peaceful Society.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <span class="logo-icon"><i class="fas fa-mosque"></i></span>
+        <span data-en="Peaceful Society" data-bn="শান্তিপূর্ণ সমাজ">Peaceful Society</span>
+      </a>
+      <div class="navbar-links">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="program.html" data-en="Program" data-bn="প্রোগ্রাম">Program</a>
+        <a href="notice.html" data-en="Notice" data-bn="নোটিশ">Notice</a>
+        <a href="gallery.html" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+        <a href="about.html" data-en="About" data-bn="সম্পর্কে">About</a>
+        <a href="contact.html" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+      </div>
+      <div class="navbar-actions">
+        <a href="login.html" class="auth-icon" title="Login"><i class="fas fa-sign-in-alt"></i></a>
+        <a href="signup.html" class="auth-icon" title="Register"><i class="fas fa-user-plus"></i></a>
+        <button class="lang-toggle" id="lang-toggle" title="Toggle Language">BN</button>
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+    <a href="program.html" data-en="Program" data-bn="প্রোগ্রাম">Program</a>
+    <a href="notice.html" data-en="Notice" data-bn="নোটিশ">Notice</a>
+    <a href="gallery.html" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+    <a href="about.html" data-en="About" data-bn="সম্পর্কে">About</a>
+    <a href="contact.html" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+  </div>
+
+  <!-- Auth Section -->
+  <section class="auth-wrapper">
+    <div class="auth-container">
+      <!-- Text content (hidden on mobile) -->
+      <div class="auth-text fade-in">
+        <h1 data-en="Create Account" data-bn="অ্যাকাউন্ট তৈরি করুন">Create Account</h1>
+        <p data-en="Join the Peaceful Society community and become part of a global movement dedicated to peace, education, and service to humanity." data-bn="শান্তিপূর্ণ সমাজ সম্প্রদায়ে যোগ দিন এবং শান্তি, শিক্ষা এবং মানবতার সেবায় নিবেদিত একটি বিশ্বব্যাপী আন্দোলনের অংশ হন।">Join the Peaceful Society community and become part of a global movement dedicated to peace, education, and service to humanity.</p>
+      </div>
+
+      <!-- Auth Form Card -->
+      <div class="auth-card fade-in delay-1">
+        <div class="text-center mb-6">
+          <div class="icon-lg bg-accent-light" style="margin: 0 auto 15px; border-radius: 50%;"><i class="fas fa-user-plus"></i></div>
+          <h2 class="title-lg" data-en="Sign Up" data-bn="নিবন্ধন করুন">Sign Up</h2>
+        </div>
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="fullname" data-en="Full Name" data-bn="পুরো নাম">Full Name</label>
+            <input type="text" id="fullname" name="fullname" required data-en-placeholder="Enter your full name" data-bn-placeholder="আপনার পুরো নাম লিখুন" placeholder="Enter your full name">
+          </div>
+          <div class="form-group">
+            <label for="email" data-en="Email Address" data-bn="ইমেইল ঠিকানা">Email Address</label>
+            <input type="email" id="email" name="email" required data-en-placeholder="Enter your email" data-bn-placeholder="আপনার ইমেইল লিখুন" placeholder="Enter your email">
+          </div>
+          <div class="form-group">
+            <label for="password" data-en="Password" data-bn="পাসওয়ার্ড">Password</label>
+            <input type="password" id="password" name="password" required data-en-placeholder="Create a password" data-bn-placeholder="একটি পাসওয়ার্ড তৈরি করুন" placeholder="Create a password">
+          </div>
+          <div class="form-group">
+            <label for="confirm_password" data-en="Confirm Password" data-bn="পাসওয়ার্ড নিশ্চিত করুন">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" required data-en-placeholder="Confirm your password" data-bn-placeholder="আপনার পাসওয়ার্ড নিশ্চিত করুন" placeholder="Confirm your password">
+          </div>
+          <button type="submit" class="btn btn-green w-full justify-center mt-4">
+            <i class="fas fa-user-plus"></i>
+            <span data-en="Create Account" data-bn="অ্যাকাউন্ট তৈরি করুন">Create Account</span>
+          </button>
+        </form>
+        <p class="text-center mt-6 text-muted-lg">
+          <span data-en="Already have an account?" data-bn="ইতিমধ্যে একটি অ্যাকাউন্ট আছে?">Already have an account?</span> 
+          <a href="login.html" class="text-primary" style="font-weight: 600; text-decoration: none;" data-en="Login" data-bn="লগইন">Login</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3><i class="fas fa-mosque icon-accent"></i>Peaceful Society</h3>
+        <p data-en="Building a peaceful society through faith, unity, and service to humanity." data-bn="বিশ্বাস, ঐক্য এবং মানবতার সেবার মাধ্যমে একটি শান্তিপূর্ণ সমাজ গড়ে তোলা।">Building a peaceful society through faith, unity, and service to humanity.</p>
+        <div class="footer-quote"><span data-en='"Indeed, with hardship comes ease." — Quran 94:6' data-bn='"নিশ্চয়ই কষ্টের সাথে স্বস্তি আছে।" — কুরআন ৯৪:৬'>"Indeed, with hardship comes ease." — Quran 94:6</span></div>
+      </div>
+      <div>
+        <h4 data-en="Quick Links" data-bn="দ্রুত লিংক">Quick Links</h4>
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="program.html">Programs</a><a href="notice.html">Notices</a><a href="gallery.html">Gallery</a><a href="about.html">About Us</a><a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-en="Programs" data-bn="প্রোগ্রাম">Programs</h4>
+        <div class="footer-links">
+          <a href="program.html">Islamic Education</a><a href="program.html">Charity & Welfare</a><a href="program.html">Dawah</a><a href="program.html">Community Service</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-en="Contact Info" data-bn="যোগাযোগ তথ্য">Contact Info</h4>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Dhaka, Bangladesh</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+880 1234-567890</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@peacefulsociety.org</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>2024 Peaceful Society. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+  <script type="module" src="assets/js/script.js"></script>
+  <script type="module">
+    import { apiClient } from './assets/js/api-client.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const signupForm = document.getElementById('signup-form');
+      if (signupForm) {
+        signupForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          
+          const name = document.getElementById('fullname').value;
+          const email = document.getElementById('email').value;
+          const password = document.getElementById('password').value;
+          const confirmPassword = document.getElementById('confirm_password').value;
+
+          if (password !== confirmPassword) {
+            alert('Passwords do not match');
+            return;
+          }
+
+          // Show loading state
+          const btn = this.querySelector('button[type="submit"]');
+          const originalText = btn.innerHTML;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Creating Account...</span>';
+          btn.disabled = true;
+
+          try {
+            const res = await apiClient.register({ name, email, password });
+            if (res.status === 'success') {
+              window.location.href = 'profile.html';
+            } else {
+              alert(res.message || 'Registration failed');
+              btn.innerHTML = originalText;
+              btn.disabled = false;
+            }
+          } catch (err) {
+            console.error('Signup error:', err);
+            alert('An error occurred. Please check the console.');
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
